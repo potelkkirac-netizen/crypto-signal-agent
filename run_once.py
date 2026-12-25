@@ -2,7 +2,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from config import TOP_N, MAX_WORKERS
-from binance_data import get_top_symbols
+from market_data import get_top_symbols
 from main import scan_one, format_alert
 from telegram_alerts import send_message
 from storage import already_alerted, save_alert
