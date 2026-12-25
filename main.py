@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
 from config import *
-from binance_data import get_top_symbols, get_klines, get_funding_rate
+from market_data import get_top_symbols
 from indicators import analyze
 from risk_manager import build_trade_plan
 from telegram_alerts import send_message
