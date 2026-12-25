@@ -23,8 +23,25 @@ jobs:
       - name: Gereksinimleri yükle
         run: pip install -r requirements.txt
 
-      - name: Piyasa taramasını çalıştır
-        run: python run_once.py
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Piyasa veri kaynaklarını test et
+        run: |
+          python - <<'PY'
+          import requests
+
+          tests = {
+              "Binance": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=2",
+              "Coinbase": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60",
+              "Kraken": "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+          }
+
+          for name, url in tests.items():
+              try:
+                  r = requests.get(url, timeout=15)
+                  print(f"{name}: HTTP {r.status_code}")
+                  if r.status_code == 200:
+                      print(f"{name}: VERİ ALINDI")
+                  else:
+                      print(r.text[:200])
+              except Exception as e:
+                  print(f"{name}: BAĞLANTI HATASI - {e}")
+          PY
