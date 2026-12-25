@@ -22,7 +22,7 @@ def get_top_symbols(market, limit=50):
     if market == "SPOT":
         data = _get(f"{SPOT_BASE}/api/v3/ticker/24hr")
     else:
-        data = _get(f"{FUTURES_BASE}/fapi/v1/ticker/24hr")
+        return []
 
     eligible = []
     for item in data:
