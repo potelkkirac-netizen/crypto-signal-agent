@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from config import *
 from market_data import get_top_symbols
 from indicators import analyze
+from market_data import get_top_symbols, get_klines, get_funding_rate
 from risk_manager import build_trade_plan
 from telegram_alerts import send_message
 from storage import already_alerted, save_alert
